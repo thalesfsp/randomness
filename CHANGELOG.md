@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Roadmap
 
+## [Unreleased]
+
+- Update Go dependencies and require Go 1.26.11 or newer.
+- Use the same lint, race tests, and coverage command locally and in CI.
+
 ## [0.0.7] - 2022-08-08
 ### Changed
 - Updated deps

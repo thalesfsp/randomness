@@ -16,6 +16,9 @@ Run `$ make doc` or check out [online](https://pkg.go.dev/github.com/thalesfsp/r
 
 ## Development
 
+Requires Go 1.26.11 or newer. The local `mise.toml` pins Go to match CI, and
+`make ci` runs the pinned linter. Run `mise install` and `mise exec -- make ci` locally.
+
 Check out [CONTRIBUTION](CONTRIBUTION.md).
 
 ### Release

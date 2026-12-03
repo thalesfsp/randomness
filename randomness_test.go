@@ -4,7 +4,26 @@
 
 package randomness
 
-import "testing"
+import (
+	"errors"
+	"testing"
+)
+
+func TestGenerateManySaturation(t *testing.T) {
+	r, err := New(5, 5, 0, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	numbers, err := r.GenerateMany(2)
+	if !errors.Is(err, ErrFailedToGenerateRangeSaturated) {
+		t.Errorf("GenerateMany(2) error = %v, want range saturation", err)
+	}
+
+	if numbers != nil {
+		t.Errorf("GenerateMany(2) = %v, want nil on saturation", numbers)
+	}
+}
 
 func Test_randomPortGenerator(t *testing.T) {
 	type args struct {

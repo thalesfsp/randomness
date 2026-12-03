@@ -12,7 +12,7 @@ import (
 
 // Demonstrates how to generate a random number (integer).
 func ExampleNew_generate() {
-	r, err := New(1, 5, 0, false)
+	r, err := New(5, 5, 0, false)
 	if err != nil {
 		log.Fatalln(err)
 	}
@@ -22,10 +22,10 @@ func ExampleNew_generate() {
 		log.Fatalln(err)
 	}
 
-	fmt.Println(n < 1 && n > 5)
+	fmt.Println(n)
 
 	// output:
-	// false
+	// 5
 }
 
 // Demonstrates how to generate a random number (integer) - with the
@@ -140,7 +140,7 @@ func ExampleNew_mustGenerate() {
 	for i := 0; i < 100000; i++ {
 		n := r.MustGenerate()
 
-		if (n < 18000 && n > 50000) == true {
+		if n < 18000 || n > 50000 {
 			control = true
 		}
 	}
